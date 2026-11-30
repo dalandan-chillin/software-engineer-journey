@@ -156,7 +156,7 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-sm text-cv-muted">
             New to CineVault?{' '}
-            <a href="#" className="text-cv-primary hover:underline">
+            <a href="#" className="text-green-600 hover:underline">
               Create a free account
             </a>
           </p>
