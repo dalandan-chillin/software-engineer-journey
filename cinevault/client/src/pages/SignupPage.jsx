@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import Logo from '@/components/Logo';
 import PasswordInput from '@/components/PasswordInput';
+import { Link } from 'react-router';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -250,7 +251,7 @@ export default function SignupPage() {
 
           <p className="mt-6 text-center text-sm text-cv-muted">
             Already have an account?{' '}
-            <a href="#" className="text-cv-primary hover:underline">Log in</a>
+            <Link to="/login" className="text-cv-primary hover:underline">Log in</Link>
           </p>
         </div>
       </div>

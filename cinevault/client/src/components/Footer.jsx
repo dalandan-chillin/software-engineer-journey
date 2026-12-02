@@ -1,17 +1,32 @@
+import { Link, } from 'react-router';
 import Logo from '@/components/Logo';
 
 const FOOTER_COLUMNS = [
   {
     heading: 'Browse',
-    links: ['Home', 'Movies', 'Anime', 'Search'],
+    links: [
+      { label: 'Home', to: '/' },
+      { label: 'Movies', to: '/movies' },
+      { label: 'Anime', to: '/anime' },
+      { label: 'Search' },
+    ],
   },
   {
     heading: 'Account',
-    links: ['Login', 'Sign Up', 'Watchlist', 'Favorites'],
+    links: [
+      { label: 'Login', to: '/login' },
+      { label: 'Sign Up', to: '/signup' },
+      { label: 'Watchlist' },
+      { label: 'Favorites' },
+    ],
   },
   {
     heading: 'Legal',
-    links: ['Terms of Service', 'Privacy Policy', 'Content Rights'],
+    links: [
+      { label: 'Terms of Service' },
+      { label: 'Privacy Policy' },
+      { label: 'Content Rights' },
+    ],
   },
 ];
 
@@ -35,13 +50,22 @@ export default function Footer() {
               <h3 className="text-sm font-semibold">{column.heading}</h3>
               <ul className="mt-4 space-y-2">
                 {column.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-sm text-cv-muted transition-colors hover:text-cv-text"
-                    >
-                      {link}
-                    </a>
+                  <li key={link.label}>
+                  {link.to ? (
+                  <Link
+                  to={link.to}
+                  className="text-sm text-cv-muted transition-colors hover:text-cv-text"
+                  >
+                  {link.label}
+                  </Link>
+                  ) : (
+                  <a
+                  href="#"
+                  className="text-sm text-cv-muted transition-colors hover:text-cv-text"
+                  >
+                  {link.label}
+                  </a>
+                  )}
                   </li>
                 ))}
               </ul>

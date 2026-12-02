@@ -1,14 +1,29 @@
 import { useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router';
 import { Menu, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import Logo from '@/components/Logo';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#' },
-  { label: 'Movies', href: '#' },
-  { label: 'Anime', href: '#' },
+  { label: 'Home',  to: '/' },
+  { label: 'Movies',to: 'movies' },
+  { label: 'Anime', to: 'anime' },
 ];
+
+function desktopLinkClass({ isActive }) {
+  return cn(
+    'text-sm transition-colors hover:text-cv-text',
+    isActive ? 'font-medium text-cv-text' : 'text-cv-muted'
+  );
+}
+
+function mobileLinkClass({ isActive }) {
+  return cn(
+    'py-3 transition-colors hover:text-cv-text',
+    isActive ? 'font-medium text-cv-text' : 'text-cv-muted'
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,6 +37,10 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+function closeMenu() {
+        setMenuOpen(false);
+}
 
   return (
     <header
@@ -37,13 +56,14 @@ export default function Navbar() {
           <Logo />
           <nav className="hidden items-center gap-6 md:flex">
             {NAV_LINKS.map((link) => (
-              <a
+                <NavLink
                 key={link.label}
-                href={link.href}
-                className="text-sm text-cv-muted transition-colors hover:text-cv-text"
+                to={link.to}
+                end={link.to === '/'}
+                className="desktopLinkClass"
               >
                 {link.label}
-              </a>
+                </NavLink>
             ))}
           </nav>
         </div>
@@ -53,8 +73,12 @@ export default function Navbar() {
             <Search />
           </Button>
           <div className="hidden items-center gap-2 md:flex">
-            <Button variant="ghost">Login</Button>
-            <Button>Sign Up</Button>
+            <Button variant="ghost" asChild>
+              <Link to="/login">Login</Link>
+            </Button>
+            <Button asChild>
+              <Link to="/signup">Sign Up</Link>
+            </Button>
           </div>
           <Button
             variant="ghost"
@@ -72,18 +96,24 @@ export default function Navbar() {
         <div className="border-t border-white/10 px-4 pb-4 md:hidden">
           <nav className="flex flex-col">
             {NAV_LINKS.map((link) => (
-              <a
+              <NavLink
                 key={link.label}
-                href={link.href}
-                className="py-3 text-cv-muted hover:text-cv-text"
+                to={link.to}
+                end={link.to === '/'}
+                className={mobileLinkClass}
+                onClick={closeMenu}
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
           </nav>
           <div className="mt-2 flex gap-2">
-            <Button variant="outline" className="flex-1">Login</Button>
-            <Button className="flex-1">Sign Up</Button>
+            <Button variant="outline" className="flex-1" asChild>
+              <Link to="/login" onClick={closeMenu}>Login</Link>
+            </Button>
+            <Button className="flex-1" asChild>
+              <Link to="/signup" onClick={closeMenu}>Sign Up</Link>
+            </Button>
           </div>
         </div>
       )}

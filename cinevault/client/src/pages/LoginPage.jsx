@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import Logo from '@/components/Logo';
+import { Link } from 'react-router';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -156,9 +157,9 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-sm text-cv-muted">
             New to CineVault?{' '}
-            <a href="#" className="text-green-600 hover:underline">
+            <Link to="/signup" className="text-green-600 hover:underline">
               Create a free account
-            </a>
+            </Link>
           </p>
         </div>
       </div>
