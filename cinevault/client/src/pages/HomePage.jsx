@@ -1,8 +1,11 @@
 import Hero from '@/components/Hero';
 import PosterRow from '@/components/PosterRow';
+import useAsync from '@/hooks/useAsync';
 
-// TEMPORARY placeholder data. Phase 6 replaces all of this with
-// real metadata fetched from our backend (TMDB).
+// ---------------------------------------------------------------
+// TEMPORARY scaffolding. Phase 6 replaces everything in this block
+// with real calls to our backend (TMDB metadata).
+// ---------------------------------------------------------------
 const placeholderFeatured = {
   title: 'Featured Title',
   overview:
@@ -22,14 +25,50 @@ function makePlaceholders(label, count) {
   }));
 }
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function loadTrending() {
+  await wait(1500);
+  return makePlaceholders('Movie', 10);
+}
+
+async function loadAnime() {
+  await wait(1000);
+  return makePlaceholders('Anime', 10);
+}
+
+async function loadBroken() {
+  await wait(1000);
+  throw new Error('Simulated network failure');
+}
+
+async function loadEmpty() {
+  await wait(800);
+  return [];
+}
+// ---------------------------------------------------------------
+
+function AsyncRow({ title, load }) {
+  const { data, status, reload } = useAsync(load);
+  return (
+    <PosterRow
+      title={title}
+      items={data ?? []}
+      status={status}
+      onRetry={reload}
+    />
+  );
+}
+
 export default function HomePage() {
   return (
     <>
       <Hero {...placeholderFeatured} />
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6">
-        <PosterRow title="Trending movies" items={makePlaceholders('Movie', 10)} />
-        <PosterRow title="Popular anime" items={makePlaceholders('Anime', 10)} />
-        <PosterRow title="Empty row test" items={[]} />
+        <AsyncRow title="Trending movies" load={loadTrending} />
+        <AsyncRow title="Popular anime" load={loadAnime} />
+        <AsyncRow title="Error state demo (always fails)" load={loadBroken} />
+        <AsyncRow title="Empty state demo" load={loadEmpty} />
       </div>
     </>
   );
