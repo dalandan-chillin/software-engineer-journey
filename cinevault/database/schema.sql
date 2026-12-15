@@ -59,3 +59,38 @@ CREATE TABLE title_genres (
   CONSTRAINT fk_title_genres_genre
     FOREIGN KEY (genre_id) REFERENCES genres (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE seasons (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title_id      INT UNSIGNED NOT NULL,
+  season_number SMALLINT UNSIGNED NOT NULL,
+  name          VARCHAR(100) NULL,
+  overview      TEXT NULL,
+  release_year  SMALLINT UNSIGNED NULL,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+                ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_seasons_title_number (title_id, season_number),
+  CONSTRAINT fk_seasons_title
+    FOREIGN KEY (title_id) REFERENCES titles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE episodes (
+  id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  season_id      INT UNSIGNED NOT NULL,
+  episode_number SMALLINT UNSIGNED NOT NULL,
+  title          VARCHAR(255) NOT NULL,
+  overview       TEXT NULL,
+  runtime_minutes SMALLINT UNSIGNED NULL,
+  air_date       DATE NULL,
+  still_path     VARCHAR(255) NULL,
+  is_published   TINYINT(1) NOT NULL DEFAULT 0,
+  created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+                 ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_episodes_season_number (season_id, episode_number),
+  CONSTRAINT fk_episodes_season
+    FOREIGN KEY (season_id) REFERENCES seasons (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
