@@ -94,3 +94,51 @@ CREATE TABLE episodes (
   CONSTRAINT fk_episodes_season
     FOREIGN KEY (season_id) REFERENCES seasons (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE watchlists (
+  user_id    INT UNSIGNED NOT NULL,
+  title_id   INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, title_id),
+  KEY idx_watchlists_title (title_id),
+  CONSTRAINT fk_watchlists_user
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_watchlists_title
+    FOREIGN KEY (title_id) REFERENCES titles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE favorites (
+  user_id    INT UNSIGNED NOT NULL,
+  title_id   INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, title_id),
+  KEY idx_favorites_title (title_id),
+  CONSTRAINT fk_favorites_user
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_favorites_title
+    FOREIGN KEY (title_id) REFERENCES titles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE watch_history (
+  id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id          INT UNSIGNED NOT NULL,
+  title_id         INT UNSIGNED NOT NULL,
+  episode_id       INT UNSIGNED NULL,
+  episode_key      INT UNSIGNED AS (IFNULL(episode_id, 0)) VIRTUAL,
+  position_seconds INT UNSIGNED NOT NULL DEFAULT 0,
+  duration_seconds INT UNSIGNED NULL,
+  completed        TINYINT(1) NOT NULL DEFAULT 0,
+  last_watched_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+                   ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_history_item (user_id, title_id, episode_key),
+  KEY idx_history_user_recent (user_id, last_watched_at),
+  KEY idx_history_title (title_id),
+  KEY idx_history_episode (episode_id),
+  CONSTRAINT fk_history_user
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_history_title
+    FOREIGN KEY (title_id) REFERENCES titles (id) ON DELETE CASCADE,
+  CONSTRAINT fk_history_episode
+    FOREIGN KEY (episode_id) REFERENCES episodes (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
